@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 Quiz Educativo - ¡Aprende Jugando!</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            color: white;
+            font-size: 3rem;
+            margin: 0;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: titleBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes titleBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(1deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-5px) rotate(-1deg); }
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.95);
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            color: #2c3e50;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .subjects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .subject-card {
+            background: linear-gradient(145deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+        }
+
+        .subject-card.active {
+            border-color: #f39c12;
+            box-shadow: 0 0 25px rgba(243, 156, 18, 0.6);
+        }
+
+        .subject-card.ciencias {
+            background: linear-gradient(145deg, #27ae60, #2ecc71);
+        }
+
+        .subject-card.matematicas {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+        }
+
+        .subject-card.espanol {
+            background: linear-gradient(145deg, #9b59b6, #8e44ad);
+        }
+
+        .subject-card.geografia {
+            background: linear-gradient(145deg, #f39c12, #e67e22);
+        }
+
+        .subject-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .subject-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .subject-description {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .mascot-section {
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .mascot-container {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 30px;
+            display: inline-block;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 5px solid #f39c12;
+            position: relative;
+        }
+
+        .mascot {
+            font-size: 8rem;
+            animation: mascotDance 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .mascot:hover {
+            transform: scale(1.2);
+        }
+
+        .mascot-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .mascot-status {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .mascot.happy {
+            animation: mascotHappy 1s ease-in-out;
+        }
+
+        .mascot.sad {
+            animation: mascotSad 1s ease-in-out;
+        }
+
+        @keyframes mascotDance {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(8deg) scale(1.05); }
+            50% { transform: rotate(0deg) scale(1); }
+            75% { transform: rotate(-8deg) scale(1.05); }
+        }
+
+        @keyframes mascotHappy {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3) rotate(360deg); }
+        }
+
+        @keyframes mascotSad {
+            0%, 100% { transform: scale(1); }
+            25%, 75% { transform: scale(0.9) rotate(-15deg); }
+            50% { transform: scale(0.8) rotate(15deg); }
+        }
+
+        .game-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-container {
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 4px solid #3498db;
+            text-align: center;
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .option-btn {
+            background: linear-gradient(145deg, #ecf0f1, #bdc3c7);
+            color: #2c3e50;
+            border: none;
+            padding: 15px 12px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            background: linear-gradient(145deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(145deg, #27ae60, #2ecc71);
+            color: white;
+            border-color: #1e8449;
+        }
+
+        .option-btn.incorrect {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            color: white;
+            border-color: #a93226;
+        }
+
+        .feedback {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            padding: 15px;
+            transition: all 0.5s ease;
+        }
+
+        .feedback.correct {
+            background: linear-gradient(145deg, #27ae60, #2ecc71);
+            color: white;
+            animation: correctPulse 0.6s ease;
+        }
+
+        .feedback.incorrect {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            color: white;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            background: #ecf0f1;
+            border-radius: 25px;
+            height: 25px;
+            overflow: hidden;
+            border: 2px solid #bdc3c7;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            height: 100%;
+            width: 0%;
+            transition: width 0.8s ease;
+            border-radius: 25px;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: bold;
+            color: #2c3e50;
+            z-index: 1;
+        }
+
+        .power-ups {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .power-up {
+            background: linear-gradient(145deg, #9b59b6, #8e44ad);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .power-up:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .power-up:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .control-btn {
+            background: linear-gradient(145deg, #34495e, #2c3e50);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f39c12;
+            border-radius: 50%;
+            animation: particleFloat 3s ease-out forwards;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-200px) rotate(360deg); opacity: 0; }
+        }
+
+        .floating-points {
+            position: absolute;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #27ae60;
+            pointer-events: none;
+            animation: floatUp 2s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100px); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.2rem;
+            }
+            
+            .mascot {
+                font-size: 6rem;
+            }
+            
+            .mascot-name {
+                font-size: 1.4rem;
+            }
+            
+            .question-text {
+                font-size: 1.4rem;
+            }
+            
+            .option-btn {
+                font-size: 0.9rem;
+                padding: 12px 8px;
+                min-height: 50px;
+            }
+            
+            .subjects-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .options-container {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+        }
+    </style>
+   </head>
+   <body>
+    <div class="header">
+        <h1 class="title">🎓 Quiz Educativo - ¡Aprende Jugando!</h1>
+    </div>
+
+    <div class="game-stats">
+        <div class="stat-item">
+            🎯 Nivel: <span id="level">1</span>
+        </div>
+        <div class="stat-item">
+            ⭐ Puntos: <span id="score">0</span>
+        </div>
+        <div class="stat-item">
+            🔥 Racha: <span id="streak">0</span>
+        </div>
+        <div class="stat-item">
+            📚 Materia: <span id="currentSubject">Ninguna</span>
+        </div>
+    </div>
+
+    <div class="subjects-container">
+        <div class="subject-card ciencias" data-subject="ciencias">
+            <span class="subject-emoji">🧪</span>
+            <div class="subject-name">Ciencias Naturales</div>
+            <div class="subject-description">Biología, química, física y naturaleza</div>
+        </div>
+        <div class="subject-card matematicas" data-subject="matematicas">
+            <span class="subject-emoji">🔢</span>
+            <div class="subject-name">Matemáticas</div>
+            <div class="subject-description">Operaciones, geometría y lógica</div>
+        </div>
+        <div class="subject-card espanol" data-subject="espanol">
+            <span class="subject-emoji">📚</span>
+            <div class="subject-name">Español</div>
+            <div class="subject-description">Gramática, vocabulario y literatura</div>
+        </div>
+        <div class="subject-card geografia" data-subject="geografia">
+            <span class="subject-emoji">🌍</span>
+            <div class="subject-name">Geografía</div>
+            <div class="subject-description">Países, capitales y continentes</div>
+        </div>
+    </div>
+
+    <div class="mascot-section">
+        <div class="mascot-container">
+            <div class="mascot" id="mascot">🤖</div>
+            <div class="mascot-name" id="mascotName">Profesor Bot</div>
+            <div class="mascot-status" id="mascotStatus">¡Selecciona una materia para empezar!</div>
+        </div>
+    </div>
+
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <div class="particles" id="particles"></div>
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+                <div class="progress-text" id="progressText">Pregunta 1 de 10</div>
+            </div>
+        </div>
+
+        <div class="question-container" id="questionContainer">
+            <div class="question-text" id="questionText">Selecciona una materia para comenzar</div>
+            <div class="options-container" id="optionsContainer">
+                <!-- Las opciones se generarán dinámicamente -->
+            </div>
+        </div>
+        <div class="feedback" id="feedback">¡Responde correctamente para ganar puntos!</div>
+        <div class="power-ups">
+            <button type="button" class="power-up" id="hintPowerUp" onclick="useHint()">
+                💡 Pista (3)
+            </button>
+            <button type="button" class="power-up" id="skipPowerUp" onclick="skipQuestion()">
+                ⏭️ Saltar (2)
+            </button>
+            <button type="button" class="power-up" id="doublePowerUp" onclick="activateDouble()">
+                ✨ x2 Puntos (1)
+            </button>
+        </div>
+        <div class="controls">
+        <a href="index.html" class="control-btn">
+        ⬅️ Atrás
+    </a>
+    <button type="button" class="control-btn" onclick="resetGame()">🔄 Reiniciar</button>
+    <button type="button" class="control-btn" onclick="showInstructions()">❓ Ayuda</button>
+</div>
+    </div>
+
+    <script>
+        let currentSubject = null;
+let currentLevel = 1;
+let score = 0;
+let streak = 0;
+let currentQuestion = 0;
+let questionsPerLevel = 10;
+let currentQuestionData = {};
+let isDoublePoints = false;
+let usedQuestions = [];
+let availableQuestions = [];
+
+const mascotEmojis = ["🤖", "🦄", "🐉", "🦸‍♂️", "🧙‍♂️", "🐱‍🏍", "🦋", "🌟"];
+const mascotNames = ["Profesor Bot", "Sparkle", "Drago", "Héroe", "Mago Sabio", "Ninja", "Bella", "Estrella"];
+
+let powerUps = {
+    hint: 3,
+    skip: 2,
+    double: 1
+};
+
+const questions = {
+   ciencias: [
+        {
+            question: "¿Qué necesitan las plantas para crecer?",
+            options: ["Solo tierra", "Agua, sol y tierra", "Solo agua", "Solo sol"],
+            correct: 1,
+            explanation: "Las plantas necesitan agua, sol y tierra para crecer"
+        },
+        {
+            question: "¿Cuántas patas tiene una araña?",
+            options: ["6", "8", "10", "12"],
+            correct: 1,
+            explanation: "Las arañas tienen 8 patas"
+        },
+        {
+            question: "¿Qué animal pone huevos?",
+            options: ["Perro", "Gato", "Gallina", "Vaca"],
+            correct: 2,
+            explanation: "Las gallinas ponen huevos"
+        },
+        {
+            question: "¿De qué color es el cielo en un día soleado?",
+            options: ["Verde", "Rojo", "Azul", "Amarillo"],
+            correct: 2,
+            explanation: "El cielo es azul en un día soleado"
+        },
+        {
+            question: "¿Cuántos sentidos tenemos?",
+            options: ["3", "4", "5", "6"],
+            correct: 2,
+            explanation: "Tenemos 5 sentidos: vista, oído, olfato, gusto y tacto"
+        },
+        {
+            question: "¿Qué animal da leche?",
+            options: ["Gallina", "Vaca", "Perro", "Pez"],
+            correct: 1,
+            explanation: "La vaca nos da leche"
+        },
+        {
+            question: "¿Cuándo salen las estrellas?",
+            options: ["En la mañana", "Al mediodía", "En la noche", "En la tarde"],
+            correct: 2,
+            explanation: "Las estrellas salen en la noche"
+        },
+        {
+            question: "¿Qué órgano usamos para respirar?",
+            options: ["Estómago", "Corazón", "Pulmones", "Cerebro"],
+            correct: 2,
+            explanation: "Usamos los pulmones para respirar"
+        },
+        {
+            question: "¿Qué parte del cuerpo usamos para ver?",
+            options: ["Nariz", "Ojos", "Boca", "Orejas"],
+            correct: 1,
+            explanation: "Usamos los ojos para ver"
+        },
+        {
+            question: "¿Qué insecto hace miel?",
+            options: ["Mosca", "Hormiga", "Abeja", "Mariposa"],
+            correct: 2,
+            explanation: "Las abejas hacen la miel"
+        },
+        {
+            question: "¿Cuántas alas tiene un pájaro?",
+            options: ["1", "2", "3", "4"],
+            correct: 1,
+            explanation: "Los pájaros tienen 2 alas"
+        },
+        {
+            question: "¿Qué sale de las nubes cuando llueve?",
+            options: ["Nieve", "Agua", "Arena", "Piedras"],
+            correct: 1,
+            explanation: "De las nubes sale agua cuando llueve"
+        },
+        {
+            question: "¿Qué animal dice 'miau'?",
+            options: ["Perro", "Vaca", "Gato", "Pato"],
+            correct: 2,
+            explanation: "El gato dice 'miau'"
+        },
+        {
+            question: "¿En qué estación del año hace más calor?",
+            options: ["Primavera", "Verano", "Otoño", "Invierno"],
+            correct: 1,
+            explanation: "En verano hace más calor"
+        },
+        {
+            question: "¿Qué órgano bombea la sangre?",
+            options: ["Pulmones", "Estómago", "Corazón", "Cerebro"],
+            correct: 2,
+            explanation: "El corazón bombea la sangre por todo el cuerpo"
+        }
+    ],
+   matematicas: [
+        {
+            question: "¿Cuánto es 5 + 3?",
+            options: ["6", "7", "8", "9"],
+            correct: 2,
+            explanation: "5 + 3 = 8"
+        },
+        {
+            question: "¿Cuánto es 10 - 4?",
+            options: ["5", "6", "7", "8"],
+            correct: 1,
+            explanation: "10 - 4 = 6"
+        },
+        {
+            question: "¿Cuánto es 2 × 3?",
+            options: ["5", "6", "7", "8"],
+            correct: 1,
+            explanation: "2 × 3 = 6"
+        },
+        {
+            question: "¿Cuánto es 12 ÷ 2?",
+            options: ["4", "5", "6", "7"],
+            correct: 2,
+            explanation: "12 ÷ 2 = 6"
+        },
+        {
+            question: "¿Cuántos lados tiene un triángulo?",
+            options: ["2", "3", "4", "5"],
+            correct: 1,
+            explanation: "Un triángulo tiene 3 lados"
+        },
+        {
+            question: "¿Cuánto es 7 + 7?",
+            options: ["12", "13", "14", "15"],
+            correct: 2,
+            explanation: "7 + 7 = 14"
+        },
+        {
+            question: "¿Cuántos lados tiene un cuadrado?",
+            options: ["3", "4", "5", "6"],
+            correct: 1,
+            explanation: "Un cuadrado tiene 4 lados"
+        },
+        {
+            question: "¿Cuánto es 9 - 5?",
+            options: ["3", "4", "5", "6"],
+            correct: 1,
+            explanation: "9 - 5 = 4"
+        },
+        {
+            question: "¿Cuánto es 4 × 2?",
+            options: ["6", "7", "8", "9"],
+            correct: 2,
+            explanation: "4 × 2 = 8"
+        },
+        {
+            question: "¿Cuánto es la mitad de 10?",
+            options: ["3", "4", "5", "6"],
+            correct: 2,
+            explanation: "La mitad de 10 es 5"
+        },
+        {
+            question: "¿Cuánto es 3 + 4 + 3?",
+            options: ["8", "9", "10", "11"],
+            correct: 2,
+            explanation: "3 + 4 + 3 = 10"
+        },
+        {
+            question: "¿Cuántos dedos tenemos en total en las dos manos?",
+            options: ["8", "9", "10", "11"],
+            correct: 2,
+            explanation: "Tenemos 10 dedos en total"
+        },
+        {
+            question: "¿Cuánto es 15 - 10?",
+            options: ["3", "4", "5", "6"],
+            correct: 2,
+            explanation: "15 - 10 = 5"
+        },
+        {
+            question: "¿Cuánto es 5 × 2?",
+            options: ["8", "9", "10", "11"],
+            correct: 2,
+            explanation: "5 × 2 = 10"
+        },
+        {
+            question: "¿Cuántos lados tiene un círculo?",
+            options: ["0", "1", "2", "3"],
+            correct: 0,
+            explanation: "Un círculo no tiene lados, es redondo"
+        }
+    ],
+    espanol: [
+        {
+            question: "¿Cuál es el plural de 'lápiz'?",
+            options: ["Lápizes", "Lápices", "Lápizs", "Lápicos"],
+            correct: 1,
+            explanation: "El plural correcto de 'lápiz' es 'lápices'"
+        },
+        {
+            question: "¿Cuál es el antónimo de 'grande'?",
+            options: ["Enorme", "Pequeño", "Alto", "Gordo"],
+            correct: 1,
+            explanation: "El antónimo de 'grande' es 'pequeño'"
+        },
+        {
+            question: "¿Qué signo de puntuación va al final de una pregunta?",
+            options: ["Punto", "Coma", "Signo de interrogación", "Punto y coma"],
+            correct: 2,
+            explanation: "Las preguntas terminan con signo de interrogación (?)"
+        },
+        {
+            question: "¿Cuál es el sinónimo de 'feliz'?",
+            options: ["Triste", "Contento", "Enojado", "Cansado"],
+            correct: 1,
+            explanation: "'Contento' significa lo mismo que 'feliz'"
+        },
+        {
+            question: "¿Cuántas vocales tiene el español?",
+            options: ["3", "4", "5", "6"],
+            correct: 2,
+            explanation: "El español tiene 5 vocales: a, e, i, o, u"
+        },
+        {
+            question: "¿Cuál palabra está bien escrita?",
+            options: ["Jirafa", "Girafa", "Hirafa", "Xirafa"],
+            correct: 0,
+            explanation: "La forma correcta es 'jirafa' con J"
+        },
+        {
+            question: "¿Cuál es el diminutivo de 'gato'?",
+            options: ["Gatote", "Gatito", "Gatón", "Gatazo"],
+            correct: 1,
+            explanation: "'Gatito' es el diminutivo de 'gato'"
+        },
+        {
+            question: "¿Qué palabra rima con 'sol'?",
+            options: ["Luna", "Caracol", "Estrella", "Nube"],
+            correct: 1,
+            explanation: "'Caracol' rima con 'sol' porque terminan igual"
+        },
+        {
+            question: "¿Cuál es el plural de 'pez'?",
+            options: ["Pezes", "Peces", "Pezs", "Pecez"],
+            correct: 1,
+            explanation: "El plural de 'pez' es 'peces'"
+        },
+        {
+            question: "¿Qué palabra empieza con vocal?",
+            options: ["Casa", "Perro", "Árbol", "Mesa"],
+            correct: 2,
+            explanation: "'Árbol' empieza con la vocal 'a'"
+        },
+        {
+            question: "¿Cuál es el femenino de 'perro'?",
+            options: ["Perra", "Perrilla", "Perrona", "Perrita"],
+            correct: 0,
+            explanation: "El femenino de 'perro' es 'perra'"
+        },
+        {
+            question: "¿Qué es un sustantivo?",
+            options: ["Una acción", "Un nombre de persona, animal o cosa", "Un color", "Un número"],
+            correct: 1,
+            explanation: "Un sustantivo es el nombre de personas, animales o cosas"
+        },
+        {
+            question: "¿Cuál palabra tiene más letras?",
+            options: ["Sol", "Mariposa", "Pan", "Luz"],
+            correct: 1,
+            explanation: "'Mariposa' tiene 8 letras, más que las demás"
+        },
+        {
+            question: "¿Qué es un verbo?",
+            options: ["Un nombre", "Una acción", "Un color", "Un animal"],
+            correct: 1,
+            explanation: "Un verbo es una acción, como correr, saltar, comer"
+        },
+        {
+            question: "¿Cuál oración está bien escrita?",
+            options: ["Mi mama es linda", "Mi mamá es linda", "Mi mamma es linda", "Mi mama és linda"],
+            correct: 1,
+            explanation: "'Mamá' se escribe con acento en la última 'a'"
+        },
+        {
+            question: "¿Cuál es lo contrario de 'caliente'?",
+            options: ["Tibio", "Frío", "Caluroso", "Templado"],
+            correct: 1,
+            explanation: "Lo contrario de 'caliente' es 'frío'"
+        },
+        {
+            question: "¿Cuántas sílabas tiene la palabra 'mariposa'?",
+            options: ["2", "3", "4", "5"],
+            correct: 2,
+            explanation: "'Mariposa' tiene 4 sílabas: ma-ri-po-sa"
+        },
+        {
+            question: "¿Cuál palabra significa lo mismo que 'grande'?",
+            options: ["Pequeño", "Enorme", "Chico", "Bajo"],
+            correct: 1,
+            explanation: "'Enorme' significa muy grande"
+        },
+        {
+            question: "¿Qué signo va al final de una exclamación?",
+            options: ["¿?", "¡!", ".", ","],
+            correct: 1,
+            explanation: "Las exclamaciones usan signos de admiración ¡!"
+        },
+        {
+            question: "¿Cuál es el aumentativo de 'perro'?",
+            options: ["Perrito", "Perrón", "Perro grande", "Perrito chico"],
+            correct: 1,
+            explanation: "'Perrón' es el aumentativo de 'perro' (perro grande)"
+        }
+    ],
+    geografia: [
+        {
+            question: "¿Cuál es la capital de México?",
+            options: ["Guadalajara", "Ciudad de México", "Monterrey", "Cancún"],
+            correct: 1,
+            explanation: "Ciudad de México es la capital de nuestro país"
+        },
+        {
+            question: "¿En qué continente vivimos en México?",
+            options: ["América del Norte", "América del Sur", "Europa", "Asia"],
+            correct: 0,
+            explanation: "México está en América del Norte"
+        },
+        {
+            question: "¿Cuál es el planeta donde vivimos?",
+            options: ["Marte", "Venus", "Tierra", "Júpiter"],
+            correct: 2,
+            explanation: "Vivimos en el planeta Tierra"
+        },
+        {
+            question: "¿Qué forma tiene nuestro planeta Tierra?",
+            options: ["Cuadrado", "Triángulo", "Redonda", "Plana"],
+            correct: 2,
+            explanation: "La Tierra tiene forma redonda como una pelota"
+        },
+        {
+            question: "¿Qué hay más en la Tierra: agua o tierra?",
+            options: ["Agua", "Tierra", "Igual", "Montañas"],
+            correct: 0,
+            explanation: "Hay más agua que tierra en nuestro planeta"
+        },
+        {
+            question: "¿Cuál es el animal símbolo de México?",
+            options: ["El león", "El águila", "El oso", "El tigre"],
+            correct: 1,
+            explanation: "El águila es el símbolo de México y está en nuestra bandera"
+        },
+        {
+            question: "¿De qué color es el océano?",
+            options: ["Rojo", "Verde", "Azul", "Amarillo"],
+            correct: 2,
+            explanation: "El océano es de color azul"
+        },
+        {
+            question: "¿Cuántos colores tiene la bandera de México?",
+            options: ["2", "3", "4", "5"],
+            correct: 1,
+            explanation: "La bandera de México tiene 3 colores: verde, blanco y rojo"
+        },
+        {
+            question: "¿Dónde sale el sol?",
+            options: ["Norte", "Sur", "Este", "Oeste"],
+            correct: 2,
+            explanation: "El sol sale por el Este"
+        },
+        {
+            question: "¿Dónde se oculta el sol?",
+            options: ["Norte", "Sur", "Este", "Oeste"],
+            correct: 3,
+            explanation: "El sol se oculta por el Oeste"
+        }
+    ]
+};
+
+function initializeQuestions() {
+    
+    availableQuestions = questions[currentSubject].map((question, index) => ({
+        ...question,
+        originalIndex: index
+    }));
+    // Reiniciar array de preguntas usadas
+    usedQuestions = [];
+}
+
+function selectSubject(subject) {
+    currentSubject = subject;
+    currentQuestion = 0;
+    
+    // Inicializar preguntas para la nueva materia
+    initializeQuestions();
+    
+    // Actualizar UI
+    document.querySelectorAll('.subject-card').forEach(card => {
+        card.classList.remove('active');
+    });
+    document.querySelector(`[data-subject="${subject}"]`).classList.add('active');
+    
+    // Mostrar contenedor del juego
+    document.getElementById('gameContainer').style.display = 'block';
+    
+    // Actualizar estadísticas
+    const subjectNames = {
+        ciencias: 'Ciencias',
+        matematicas: 'Matemáticas', 
+        espanol: 'Español',
+        geografia: 'Geografía'
+    };
+    document.getElementById('currentSubject').textContent = subjectNames[subject];
+    
+    updateMascotStatus(`¡Vamos a aprender ${subjectNames[subject]}!`);
+    
+    generateQuestion();
+}
+
+function generateQuestion() {
+    if (currentQuestion >= questionsPerLevel) {
+        levelUp();
+        return;
+    }
+    if (availableQuestions.length === 0) {
+        initializeQuestions();
+    }
+
+    const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+    currentQuestionData = availableQuestions[randomIndex];
+    
+
+    const selectedQuestion = availableQuestions.splice(randomIndex, 1)[0];
+    usedQuestions.push(selectedQuestion.originalIndex);
+   
+    document.getElementById('questionText').textContent = currentQuestionData.question;
+    
+    const optionsContainer = document.getElementById('optionsContainer');
+    optionsContainer.innerHTML = '';
+    
+    currentQuestionData.options.forEach((option, index) => {
+        const button = document.createElement('button');
+        button.className = 'option-btn';
+        button.textContent = option;
+        button.onclick = () => selectAnswer(index);
+        optionsContainer.appendChild(button);
+    });
+    
+    document.getElementById('feedback').textContent = '¡Selecciona la respuesta correcta!';
+    document.getElementById('feedback').className = 'feedback';
+    
+    updateProgress();
+}
+
+function selectAnswer(selectedIndex) {
+    const options = document.querySelectorAll('.option-btn');
+    const feedback = document.getElementById('feedback');
+    
+    // Deshabilitar todas las opciones
+    options.forEach(btn => btn.disabled = true);
+    
+    if (selectedIndex === currentQuestionData.correct) {
+        // Respuesta correcta
+        options[selectedIndex].classList.add('correct');
+        
+        streak++;
+        let points = 10 + (streak * 2);
+        if (isDoublePoints) {
+            points *= 2;
+            isDoublePoints = false;
+        }
+        score += points;
+        
+        feedback.textContent = `¡Correcto! +${points} puntos. ${currentQuestionData.explanation}`;
+        feedback.className = 'feedback correct';
+        
+        animateMascot('happy');
+        createParticles();
+        createFloatingPoints(points);
+        
+    } else {
+        // Respuesta incorrecta
+        options[selectedIndex].classList.add('incorrect');
+        options[currentQuestionData.correct].classList.add('correct');
+        
+        streak = 0;
+        
+        feedback.textContent = `Incorrecto. ${currentQuestionData.explanation}`;
+        feedback.className = 'feedback incorrect';
+        
+        animateMascot('sad');
+    }
+    
+    currentQuestion++;
+    updateStats();
+    
+    // Siguiente pregunta después de 3 segundos
+    setTimeout(() => {
+        generateQuestion();
+    }, 3000);
+}
+
+function animateMascot(emotion) {
+    const mascot = document.getElementById('mascot');
+    const mascotStatus = document.getElementById('mascotStatus');
+    
+    mascot.className = `mascot ${emotion}`;
+    
+    const messages = {
+        happy: ["¡Excelente!", "¡Genial!", "¡Perfecto!", "¡Bravo!"],
+        sad: ["¡Ánimo!", "¡Inténtalo!", "¡Tú puedes!", "¡Casi!"]
+    };
+    
+    if (messages[emotion]) {
+        const randomMessage = messages[emotion][Math.floor(Math.random() * messages[emotion].length)];
+        mascotStatus.textContent = randomMessage;
+    }
+    
+    setTimeout(() => {
+        mascot.className = 'mascot';
+        mascotStatus.textContent = '¡Sigue así!';
+    }, 2000);
+}
+
+function updateMascotStatus(message) {
+    document.getElementById('mascotStatus').textContent = message;
+}
+
+function changeMascot() {
+    const mascot = document.getElementById('mascot');
+    const mascotName = document.getElementById('mascotName');
+    const mascotStatus = document.getElementById('mascotStatus');
+    
+    const randomIndex = Math.floor(Math.random() * mascotEmojis.length);
+    const newMascot = mascotEmojis[randomIndex];
+    const newName = mascotNames[randomIndex];
+    
+    mascot.textContent = newMascot;
+    mascotName.textContent = newName;
+    mascotStatus.textContent = `¡Hola! Soy ${newName}`;
+    
+    setTimeout(() => {
+        mascotStatus.textContent = '¡Listo para aprender!';
+    }, 2000);
+}
+
+function createParticles() {
+    const particlesContainer = document.getElementById('particles');
+    
+    for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = '100%';
+        particle.style.animationDelay = Math.random() * 0.5 + 's';
+        particle.style.background = ['#f39c12', '#e74c3c', '#9b59b6', '#3498db', '#2ecc71'][Math.floor(Math.random() * 5)];
+        
+        particlesContainer.appendChild(particle);
+        
+        setTimeout(() => {
+            if (particlesContainer.contains(particle)) {
+                particlesContainer.removeChild(particle);
+            }
+        }, 3000);
+    }
+}
+
+function createFloatingPoints(points) {
+    const container = document.getElementById('questionContainer');
+    const floatingPoints = document.createElement('div');
+    floatingPoints.className = 'floating-points';
+    floatingPoints.textContent = `+${points}`;
+    floatingPoints.style.left = Math.random() * 80 + 10 + '%';
+    floatingPoints.style.top = '50%';
+    
+    container.appendChild(floatingPoints);
+    
+    setTimeout(() => {
+        if (container.contains(floatingPoints)) {
+            container.removeChild(floatingPoints);
+        }
+    }, 2000);
+}
+
+function levelUp() {
+    
+    alert(`🎉 ¡NIVEL ${currentLevel} COMPLETADO! 🎉\n\nPuntuación: ${score}\nRacha máxima: ${streak}`);
+    
+}
+
+function useHint() {
+    if (powerUps.hint > 0) {
+        powerUps.hint--;
+        const correctOption = document.querySelectorAll('.option-btn')[currentQuestionData.correct];
+        correctOption.style.background = 'linear-gradient(145deg, #f39c12, #e67e22)';
+        correctOption.style.color = 'white';
+        
+        document.getElementById('feedback').textContent = '💡 ¡Pista activada! Mira la opción destacada';
+        document.getElementById('feedback').className = 'feedback';
+        updatePowerUps();
+    }
+}
+
+function skipQuestion() {
+    if (powerUps.skip > 0) {
+        powerUps.skip--;
+        currentQuestion++;
+        generateQuestion();
+        document.getElementById('feedback').textContent = '⏭️ Pregunta saltada';
+        document.getElementById('feedback').className = 'feedback';
+        updatePowerUps();
+    }
+}
+
+function activateDouble() {
+    if (powerUps.double > 0) {
+        powerUps.double--;
+        isDoublePoints = true;
+        document.getElementById('feedback').textContent = '✨ ¡Próxima respuesta vale doble!';
+        document.getElementById('feedback').className = 'feedback correct';
+        updatePowerUps();
+    }
+}
+
+function updatePowerUps() {
+    document.getElementById('hintPowerUp').textContent = `💡 Pista (${powerUps.hint})`;
+    document.getElementById('hintPowerUp').disabled = powerUps.hint <= 0;
+    
+    document.getElementById('skipPowerUp').textContent = `⏭️ Saltar (${powerUps.skip})`;
+    document.getElementById('skipPowerUp').disabled = powerUps.skip <= 0;
+    
+    document.getElementById('doublePowerUp').textContent = `✨ x2 Puntos (${powerUps.double})`;
+    document.getElementById('doublePowerUp').disabled = powerUps.double <= 0;
+}
+
+function updateStats() {
+    document.getElementById('level').textContent = currentLevel;
+    document.getElementById('score').textContent = score;
+    document.getElementById('streak').textContent = streak;
+}
+
+function updateProgress() {
+    const progress = (currentQuestion / questionsPerLevel) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+    document.getElementById('progressText').textContent = `Pregunta ${currentQuestion + 1} de ${questionsPerLevel}`;
+}
+
+function resetGame() {
+    currentLevel = 1;
+    score = 0;
+    streak = 0;
+    currentQuestion = 0;
+    questionsPerLevel = 10;
+    isDoublePoints = false;
+    powerUps = { hint: 3, skip: 2, double: 1 };
+    usedQuestions = [];
+    availableQuestions = [];
+    
+    document.getElementById('gameContainer').style.display = 'none';
+    document.querySelectorAll('.subject-card').forEach(card => {
+        card.classList.remove('active');
+    });
+    
+    document.getElementById('currentSubject').textContent = 'Ninguna';
+    updateMascotStatus('¡Selecciona una materia para empezar!');
+    updateStats();
+    updatePowerUps();
+}
+
+function showInstructions() {
+    alert(`🎓 CÓMO JUGAR:\n\n• Selecciona una materia\n• Responde las preguntas correctamente\n• Gana puntos y mantén rachas\n• Usa power-ups sabiamente\n• Completa niveles para avanzar\n• ¡Aprende mientras juegas!`);
+}
+
+// Event listeners
+document.querySelectorAll('.subject-card').forEach(card => {
+    card.addEventListener('click', () => {
+        const subject = card.dataset.subject;
+        selectSubject(subject);
+    });
+});
+
+document.getElementById('mascot').addEventListener('click', function() {
+    animateMascot('happy');
+    changeMascot();
+});
+
+// Inicializar
+updateStats();
+updatePowerUps();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'985f477b124f1654',t:'MTc1OTAyMDk2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body>
+</html>

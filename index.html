@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Like Pro - Plataforma Educativa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="Styles.css">
+</head>
+<body class="bg-black text-white smooth-scroll">
+    <div id="back-button" class="absolute top-6 left-6 z-50 hidden">
+        <button type="button" onclick="goBack()" class="text-white font-medium text-sm px-6 py-3 hover:bg-white hover:bg-opacity-10 transition-all duration-300 flex items-center space-x-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            <span>Atrás</span>
+        </button>
+    </div>
+
+    <div id="main-content">
+  <div id="home-page" class="page-transition">
+    <section class="hero-gradient min-h-screen flex items-center justify-center relative overflow-hidden">
+      <!-- Fondos flotantes -->
+     <!-- Fondos flotantes -->
+<div class="absolute inset-0">
+    <div class="absolute top-20 left-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 floating floating-delay-0"></div>
+    <div class="absolute top-40 right-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 floating floating-delay-2"></div>
+    <div class="absolute bottom-20 left-1/2 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 floating floating-delay-4"></div>
+</div>
+
+      <!-- Contenido principal -->
+      <div class="max-w-6xl mx-auto px-6 text-center relative z-10">
+        <div class="mb-8">
+          <h1 class="text-8xl md:text-9xl font-black mb-6 text-shadow">
+            <span class="gradient-text">Like</span> <span class="text-white">Pro</span>
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto font-light">
+            La plataforma educativa del futuro. Aprende de manera inteligente, interactiva y hermosa.
+          </p>
+        </div>
+
+        <!-- Icono principal, libro -->
+        <div class="floating mb-12 flex flex-col items-center">
+          <div class="w-48 h-48 mx-auto glass-effect rounded-3xl flex items-center justify-center pulse-glow mb-6">
+            <img src="icono.png" alt="Descripción de la imagen" class="w-44 h-44 object-cover rounded-lg">
+          </div>
+
+          <!-- Botones al lado -->
+          <div class="flex flex-row gap-6">
+            <button type="button" onclick="showInfoPage()" class="bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all duration-300 shadow-2xl hover:shadow-white/20">
+              Comenzar Ahora
+            </button>
+
+            <a href="juego.html" class="bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all duration-300 shadow-2xl hover:shadow-white/20">
+              Juego interactivo
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+</div>
+       <div id="info-page" class="page-transition hidden">
+            <div class="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 flex items-center">
+                <div class="max-w-7xl mx-auto px-6 py-20">
+                    <div class="text-center mb-20">
+                        <h1 class="text-6xl md:text-7xl font-black mb-8">
+                            <span class="gradient-text">Sobre</span><br>
+                            <span class="text-white">Like Pro</span>
+                        </h1>
+                        <p class="text-xl text-gray-300 mb-12 font-light leading-relaxed max-w-4xl mx-auto">
+                            Revolucionamos la educación combinando diseño excepcional con tecnología de vanguardia para crear experiencias de aprendizaje únicas. Nuestra plataforma transforma la manera en que absorbes conocimiento, utilizando métodos interactivos y visuales que se adaptan a tu ritmo personal.
+                        </p>
+                        <div class="flex flex-col items-center space-y-6 max-w-2xl mx-auto">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-lg text-gray-300">Contenido curado por expertos mundiales</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-pink-500 to-red-600 rounded-2xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <span class="text-lg text-gray-300">Disponible 24/7 en todos tus dispositivos</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mb-20">
+                        <div class="dark-glass rounded-3xl p-8 max-w-2xl mx-auto">
+                            <div class="text-center">
+                                <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-purple-600 rounded-3xl mx-auto mb-8 flex items-center justify-center">
+                                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-3xl font-bold text-white mb-6">Nuestra Visión</h3>
+                                <p class="text-gray-300 text-lg leading-relaxed">
+                                 Crear un mundo donde el conocimiento sea accesible, hermoso y transformador para cada niño en el planeta.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div class="dark-glass rounded-3xl p-12 max-w-4xl mx-auto">
+                            <h2 class="text-4xl font-bold text-white mb-6">¿Listo para transformar tu aprendizaje?</h2>
+                            <p class="text-xl text-gray-300 mb-8">
+                                Únete a más de 100,000 estudiantes que ya están construyendo su futuro
+                            </p>
+                            <button type="button" onclick="showVideosPage()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-4 rounded-full font-semibold text-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 shadow-2xl">
+                                Explorar Videos
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="videos-page" class="page-transition hidden">
+            <section class="bg-gradient-to-br from-gray-900 via-black to-gray-900 py-20">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h1 class="text-6xl md:text-7xl font-black mb-6">
+                            <span class="gradient-text">Video</span><br>
+                            <span class="text-white">Biblioteca</span>
+                        </h1>
+                        <p class="text-xl text-gray-300 font-light">Contenido premium diseñado para acelerar tu aprendizaje</p>
+                    </div>
+
+                    <div class="mb-12">
+                        <!-- Barra de búsqueda -->
+                        <div class="mb-8">
+                            <div class="max-w-md mx-auto">
+                                <div class="relative">
+                                    <input type="text" 
+                                           id="search-input" 
+                                           placeholder="Buscar videos..." 
+                                           onkeyup="searchVideos(this.value)"
+                                           class="w-full px-6 py-4 bg-gray-800 bg-opacity-50 border border-gray-600 rounded-full text-white placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:bg-opacity-70 transition-all duration-300">
+                                    <svg class="absolute right-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filtros por categoría -->
+                        <div class="flex flex-wrap justify-center gap-4 mb-8">
+                            <button type="button" onclick="filterVideosByCategory('all')" 
+                                    class="filter-btn active px-6 py-3 rounded-full glass-effect text-white font-medium hover:bg-white hover:bg-opacity-20 transition-all duration-300">
+                                Todos
+                            </button>
+                            <button type="button" onclick="filterVideosByCategory('matematicas')" 
+                                    class="filter-btn px-6 py-3 rounded-full glass-effect text-white font-medium hover:bg-white hover:bg-opacity-20 transition-all duration-300">
+                                Matemáticas
+                            </button>
+                            <button type="button" onclick="filterVideosByCategory('ciencias')" 
+                                    class="filter-btn px-6 py-3 rounded-full glass-effect text-white font-medium hover:bg-white hover:bg-opacity-20 transition-all duration-300">
+                                Ciencias
+                            </button>
+                            <button type="button" onclick="filterVideosByCategory('filosofia')" 
+                                    class="filter-btn px-6 py-3 rounded-full glass-effect text-white font-medium hover:bg-white hover:bg-opacity-20 transition-all duration-300">
+                                Filosofía
+                            </button>
+                            <button type="button" onclick="filterVideosByCategory('salud')" 
+                                    class="filter-btn px-6 py-3 rounded-full glass-effect text-white font-medium hover:bg-white hover:bg-opacity-20 transition-all duration-300">
+                                Salud
+                            </button>
+                            <button type="button" onclick="filterVideosByCategory('educacion')" 
+                                    class="filter-btn px-6 py-3 rounded-full glass-effect text-white font-medium hover:bg-white hover:bg-opacity-20 transition-all duration-300">
+                                Educación
+                            </button>
+                            <button type="button" onclick="filterVideosByCategory('español')" 
+                                    class="filter-btn px-6 py-3 rounded-full glass-effect text-white font-medium hover:bg-white hover:bg-opacity-20 transition-all duration-300">
+                                Español
+                             </button>
+                        </div>
+                        <div class="text-center text-gray-400 mb-8">
+                            <span id="video-count">Mostrando 0 videos</span>
+                        </div>
+                    </div>
+
+                    <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    </div>
+                </div>
+            </section>
+        </div>
+    <div id="video-modal" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 hidden">
+        <div class="dark-glass rounded-3xl p-8 max-w-2xl w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+    <h3 id="modal-title" class="text-2xl font-bold text-white">Título del video</h3>
+    <button type="button" onclick="closeVideoModal()" class="text-gray-400 hover:text-white transition-colors duration-300">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+    </button>
+         </div>
+            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 h-64 rounded-2xl flex items-center justify-center mb-6">
+                <div class="text-white text-center">
+                    <svg class="w-16 h-16 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M8 5v10l8-5-8-5z"/>
+                    </svg>
+                    <p class="text-lg font-medium">Video en reproducción</p>
+                </div>
+            </div>
+            <p id="modal-description" class="text-gray-300 mb-6 leading-relaxed"></p>
+            <div class="flex justify-end">
+                <button type="button" onclick="closeVideoModal()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:from-blue-600 hover:to-purple-700 transition-all duration-300">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="Script.js"></script>
+</body>
+</html>
