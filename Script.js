@@ -381,7 +381,7 @@ function showInfoPage() {
     document.getElementById('info-page').classList.remove('hidden');
     document.getElementById('videos-page').classList.add('hidden');
     document.getElementById('back-button').classList.remove('hidden');
-    window.scrollTo(0, 0);
+    //window.scrollTo(0, 0);
 }
 
 function showVideosPage() {
@@ -392,7 +392,7 @@ function showVideosPage() {
     document.getElementById('info-page').classList.add('hidden');
     document.getElementById('videos-page').classList.remove('hidden');
     document.getElementById('back-button').classList.remove('hidden');
-    window.scrollTo(0, 0);
+   // window.scrollTo(0, 0);
 }
 
 function goBack() {
